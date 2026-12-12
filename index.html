@@ -26,25 +26,23 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 .field{display:block;width:100%;margin:0 0 14px;min-width:0}
 .field label{display:block;font-weight:700;font-size:14px;margin:0 0 7px;color:#263630}
 
-/* CSS REFORÇADO PARA GARANTIR QUE AS CAIXAS APAREÇAM */
-.control, input, textarea, select {
- display: block !important;
- width: 100% !important;
- border: 2px solid #7b9e8e !important; /* Borda bem escura e grossa */
- border-radius: 8px !important;
- padding: 14px !important; /* Mais espaço interno */
- background-color: #ffffff !important; /* Fundo branco puro */
- color: #000000 !important;
- font-size: 16px !important;
- min-height: 48px !important;
- box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important; /* Sombra para dar relevo */
+/* CSS SIMPLIFICADO E À PROVA DE FALHAS */
+input, textarea, select {
+ display: block;
+ width: 100%;
+ border: 1px solid #a3b8ae;
+ border-radius: 8px;
+ padding: 12px;
+ background: #fff;
+ color: #000;
+ font-size: 16px;
+ box-sizing: border-box;
 }
-
-/* Força o campo de texto grande a ter altura */
-textarea, #adText {
- min-height: 120px !important;
+textarea {
+ height: 100px;
+ resize: vertical;
 }
-/* --------------------------------------- */
+/* --------------------------------- */
 
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{border:0;border-radius:10px;padding:11px 15px;font-size:14px;font-weight:750;cursor:pointer;background:var(--green);color:#fff;min-height:43px}
@@ -55,7 +53,7 @@ textarea, #adText {
 .item>div{min-width:0;overflow-wrap:anywhere}.item strong{display:block}.item small{color:var(--muted);display:block}
 .pill{font-size:11px;background:var(--green2);color:var(--dark);border-radius:20px;padding:4px 8px;white-space:nowrap}.pill.off{background:#f1f2f2;color:#66716c}
 .empty{border:1px dashed #cbd7d1;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
-.check{display:flex;gap:9px;align-items:center;margin:9px 0;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green);min-height:auto !important;}
+.check{display:flex;gap:9px;align-items:center;margin:9px 0;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green)}
 .preview{display:none;max-width:100%;max-height:190px;border-radius:10px;margin-top:9px}
 .qrbox{border:1px dashed #cbd7d1;background:#f8faf9;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
 .qr{font-size:44px;margin-bottom:6px}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
@@ -95,15 +93,15 @@ textarea, #adText {
 <section class="card">
 <h2>1. Cadastrar propaganda</h2>
 <form id="adForm">
-<div class="field"><label for="adName">Nome para identificar</label><input class="control" id="adName" type="text" required placeholder="Ex.: Oferta de fim de semana"></div>
+<div class="field"><label for="adName">Nome para identificar</label><input id="adName" type="text" required placeholder="Ex.: Oferta de fim de semana"></div>
 
-<!-- CAMPO DE TEXTO MUDADO PARA TEXTAREA COM ESTILO FORÇADO -->
-<div class="field"><label for="adText">Texto da propaganda</label><textarea class="control" id="adText" required placeholder="Escreva aqui o texto..."></textarea></div>
+<!-- MUDANÇA AQUI: textarea normal -->
+<div class="field"><label for="adText">Texto da propaganda</label><textarea id="adText" required placeholder="Escreva o texto aqui..."></textarea></div>
 
-<!-- CAMPO DE LINK MUDADO PARA TEXT PARA NÃO SER BLOQUEADO -->
-<div class="field"><label for="adLink">Link ao final do texto (opcional)</label><input class="control" id="adLink" type="text" placeholder="https://seulink.com.br"></div>
+<!-- MUDANÇA AQUI: input text no lugar de url -->
+<div class="field"><label for="adLink">Link ao final do texto (opcional)</label><input id="adLink" type="text" placeholder="https://seulink.com.br"></div>
 
-<div class="field"><label for="adMedia">Foto ou vídeo (opcional)</label><input class="control" id="adMedia" type="file" accept="image/*,video/*"><img id="imagePreview" class="preview" alt="Prévia da imagem"><video id="videoPreview" class="preview" controls playsinline></video></div>
+<div class="field"><label for="adMedia">Foto ou vídeo (opcional)</label><input id="adMedia" type="file" accept="image/*,video/*"><img id="imagePreview" class="preview" alt="Prévia da imagem"><video id="videoPreview" class="preview" controls playsinline></video></div>
 <div class="actions"><button class="btn" type="submit">Salvar propaganda</button><button class="btn ghost" type="reset">Limpar</button></div>
 </form>
 </section>
@@ -112,20 +110,20 @@ textarea, #adText {
 <div>
 <section class="card">
 <h2>3. Grupos para divulgação</h2>
-<div class="field"><label for="groupName">Nome do grupo</label><input class="control" id="groupName" type="text" placeholder="Ex.: Grupo de ofertas"></div>
+<div class="field"><label for="groupName">Nome do grupo</label><input id="groupName" type="text" placeholder="Ex.: Grupo de ofertas"></div>
 <div class="actions"><button class="btn secondary" id="addGroup" type="button">Adicionar grupo</button></div>
 <p class="muted" style="font-size:12px">Por enquanto, os grupos são cadastrados manualmente. A leitura automática dependerá da integração escolhida.</p>
 <div id="groupsList" class="list"><div class="empty">Nenhum grupo cadastrado.</div></div>
 </section>
 <section class="card">
 <h2>4. Programar campanha</h2>
-<div class="field"><label for="campaignAd">Propaganda</label><select class="control" id="campaignAd"><option value="">Cadastre uma propaganda primeiro</option></select></div>
+<div class="field"><label for="campaignAd">Propaganda</label><select id="campaignAd"><option value="">Cadastre uma propaganda primeiro</option></select></div>
 <div class="field"><label>Grupos selecionados</label><div id="groupChecks" class="muted" style="font-size:13px">Cadastre grupos para selecioná-los.</div></div>
 <div class="row">
-<div class="field"><label for="gap">Intervalo entre grupos (minutos)</label><input class="control" id="gap" type="number" min="1" value="1"></div>
-<div class="field"><label for="repeat">Repetir a cada (horas)</label><input class="control" id="repeat" type="number" min="1" value="1"></div>
+<div class="field"><label for="gap">Intervalo entre grupos (minutos)</label><input id="gap" type="number" min="1" value="1"></div>
+<div class="field"><label for="repeat">Repetir a cada (horas)</label><input id="repeat" type="number" min="1" value="1"></div>
 </div>
-<div class="field"><label for="startTime">Horário inicial</label><input class="control" id="startTime" type="time" value="09:00"></div>
+<div class="field"><label for="startTime">Horário inicial</label><input id="startTime" type="time" value="09:00"></div>
 <div class="actions"><button class="btn" id="createCampaign" type="button">Salvar programação</button></div>
 </section>
 <section class="card"><h2>5. Campanhas</h2><div id="campaignsList" class="list"><div class="empty">Nenhuma campanha programada.</div></div></section>
