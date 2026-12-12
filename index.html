@@ -26,30 +26,25 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 .field{display:block;width:100%;margin:0 0 14px;min-width:0}
 .field label{display:block;font-weight:700;font-size:14px;margin:0 0 7px;color:#263630}
 
-/* --- CORREÇÃO DOS CAMPOS AQUI --- */
-.control, .field input[type="text"], .field input[type="url"], .field input[type="number"], .field input[type="time"], .field input[type="file"], .field textarea, .field select {
- display: block;
- width: 100%;
- max-width: 100%;
- min-width: 0;
- border: 1.5px solid #a3b8ae; /* Borda mais escura para aparecer */
- border-radius: 10px;
- padding: 12px;
- font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
- background: #fff;
- color: var(--ink);
- box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* Sombrinha interna */
- transition: border-color 0.2s;
+/* CSS REFORÇADO PARA GARANTIR QUE AS CAIXAS APAREÇAM */
+.control, input, textarea, select {
+ display: block !important;
+ width: 100% !important;
+ border: 2px solid #7b9e8e !important; /* Borda bem escura e grossa */
+ border-radius: 8px !important;
+ padding: 14px !important; /* Mais espaço interno */
+ background-color: #ffffff !important; /* Fundo branco puro */
+ color: #000000 !important;
+ font-size: 16px !important;
+ min-height: 48px !important;
+ box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important; /* Sombra para dar relevo */
 }
-.field textarea {
- min-height: 120px;
- resize: vertical;
+
+/* Força o campo de texto grande a ter altura */
+textarea, #adText {
+ min-height: 120px !important;
 }
-.field input:focus, .field textarea:focus, .field select:focus {
- outline: 3px solid #16865d26;
- border-color: var(--green);
-}
-/* ------------------------------- */
+/* --------------------------------------- */
 
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btn{border:0;border-radius:10px;padding:11px 15px;font-size:14px;font-weight:750;cursor:pointer;background:var(--green);color:#fff;min-height:43px}
@@ -60,7 +55,7 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 .item>div{min-width:0;overflow-wrap:anywhere}.item strong{display:block}.item small{color:var(--muted);display:block}
 .pill{font-size:11px;background:var(--green2);color:var(--dark);border-radius:20px;padding:4px 8px;white-space:nowrap}.pill.off{background:#f1f2f2;color:#66716c}
 .empty{border:1px dashed #cbd7d1;border-radius:10px;padding:18px;text-align:center;color:var(--muted);font-size:13px}
-.check{display:flex;gap:9px;align-items:center;margin:9px 0;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green)}
+.check{display:flex;gap:9px;align-items:center;margin:9px 0;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green);min-height:auto !important;}
 .preview{display:none;max-width:100%;max-height:190px;border-radius:10px;margin-top:9px}
 .qrbox{border:1px dashed #cbd7d1;background:#f8faf9;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
 .qr{font-size:44px;margin-bottom:6px}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
@@ -101,8 +96,13 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <h2>1. Cadastrar propaganda</h2>
 <form id="adForm">
 <div class="field"><label for="adName">Nome para identificar</label><input class="control" id="adName" type="text" required placeholder="Ex.: Oferta de fim de semana"></div>
-<div class="field"><label for="adText">Texto da propaganda</label><textarea class="control" id="adText" required placeholder="Escreva aqui o texto que acompanhará sua imagem ou vídeo..."></textarea></div>
-<div class="field"><label for="adLink">Link ao final do texto (opcional)</label><input class="control" id="adLink" type="url" placeholder="https://seulink.com.br"></div>
+
+<!-- CAMPO DE TEXTO MUDADO PARA TEXTAREA COM ESTILO FORÇADO -->
+<div class="field"><label for="adText">Texto da propaganda</label><textarea class="control" id="adText" required placeholder="Escreva aqui o texto..."></textarea></div>
+
+<!-- CAMPO DE LINK MUDADO PARA TEXT PARA NÃO SER BLOQUEADO -->
+<div class="field"><label for="adLink">Link ao final do texto (opcional)</label><input class="control" id="adLink" type="text" placeholder="https://seulink.com.br"></div>
+
 <div class="field"><label for="adMedia">Foto ou vídeo (opcional)</label><input class="control" id="adMedia" type="file" accept="image/*,video/*"><img id="imagePreview" class="preview" alt="Prévia da imagem"><video id="videoPreview" class="preview" controls playsinline></video></div>
 <div class="actions"><button class="btn" type="submit">Salvar propaganda</button><button class="btn ghost" type="reset">Limpar</button></div>
 </form>
