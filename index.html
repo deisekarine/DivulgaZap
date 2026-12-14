@@ -133,8 +133,8 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <div class="field"><label for="campaignAd">Propaganda</label><select class="control" id="campaignAd"><option value="">Cadastre uma propaganda primeiro</option></select></div>
 <div class="field"><label>Grupos selecionados</label><div id="groupChecks" class="muted" style="font-size:13px">Cadastre grupos para selecioná-los.</div></div>
 <div class="row">
-<div class="field"><label for="gap">Intervalo entre grupos</label><input class="control" id="gap" type="number" min="1" value="1" placeholder="minutos" title="Minutos"></div>
-<div class="field"><label for="repeat">Repetir a cada (horas)</label><input class="control" id="repeat" type="number" min="1" value="1"></div>
+<div class="field"><label for="gap">Intervalo entre grupos</label><input class="control" id="gap" type="time" step="1" value="00:01:00" title="Minutos e segundos"></div>
+<div class="field"><label for="repeat">Repetir a cada (horas)</label><input class="control" id="repeat" type="time" step="1" value="01:00:00" title="Horas"></div>
 </div>
 <div class="field"><label for="startTime">Horário inicial</label><input class="control" id="startTime" type="time" value="09:00"></div>
 <div class="actions"><button class="btn" id="createCampaign" type="button">Salvar programação</button></div>
@@ -164,7 +164,7 @@ function renderGroups(){
  counts()
 }
 function renderCampaigns(){
- $('campaignsList').innerHTML=campaigns.length?campaigns.map(c=>`<div class="item"><div><strong>${esc(c.ad)}</strong><small>${c.groups.length} grupo(s) · intervalo ${c.gap} min · repetição ${c.repeat} h · início ${c.time}</small></div><span class="pill off">Rascunho</span></div>`).join(''):'<div class="empty">Nenhuma campanha programada.</div>';counts()
+ $('campaignsList').innerHTML=campaigns.length?campaigns.map(c=>`<div class="item"><div><strong>${esc(c.ad)}</strong><small>${c.groups.length} grupo(s) · intervalo ${c.gap} · repetição ${c.repeat} · início ${c.time}</small></div><span class="pill off">Rascunho</span></div>`).join(''):'<div class="empty">Nenhuma campanha programada.</div>';counts()
 }
 function renderCleanupStatus(){
  if(!cleanup.enabled){$('cleanupStatus').textContent='Limpeza ainda não ativada.'; return;}
@@ -190,7 +190,7 @@ $('adForm').addEventListener('submit',e=>{e.preventDefault();const f=$('adMedia'
 window.removeAd=i=>{ads.splice(i,1);renderAds();saveState()};
 $('addGroup').onclick=()=>{const n=$('groupName').value.trim();if(!n)return alert('Digite o nome do grupo.');if(groups.includes(n))return alert('Esse grupo já foi cadastrado.');groups.push(n);$('groupName').value='';renderGroups();saveState()};
 window.removeGroup=i=>{groups.splice(i,1);renderGroups();saveState()};
-$('createCampaign').onclick=()=>{const ai=$('campaignAd').value,selected=[...document.querySelectorAll('.groupCheck:checked')].map(x=>groups[+x.value]);const gap=+$('gap').value,repeat=+$('repeat').value;if(ai===''||!ads[+ai])return alert('Cadastre ou selecione uma propaganda.');if(!selected.length)return alert('Selecione pelo menos um grupo.');if(gap<1||repeat<1)return alert('Use valores de pelo menos 1.');campaigns.push({ad:ads[+ai].name,groups:selected,gap,repeat,time:$('startTime').value});renderCampaigns();saveState();alert('Programação salva como rascunho. O envio automático será ativado após configurar o servidor e a conexão.')};
+$('createCampaign').onclick=()=>{const ai=$('campaignAd').value,selected=[...document.querySelectorAll('.groupCheck:checked')].map(x=>groups[+x.value]);const gap=$('gap').value,repeat=$('repeat').value;if(ai===''||!ads[+ai])return alert('Cadastre ou selecione uma propaganda.');if(!selected.length)return alert('Selecione pelo menos um grupo.');campaigns.push({ad:ads[+ai].name,groups:selected,gap,repeat,time:$('startTime').value});renderCampaigns();saveState();alert('Programação salva como rascunho. O envio automático será ativado após configurar o servidor e a conexão.')};
 
 $('saveCleanup').onclick=()=>{
  const interval=+$('cleanInterval').value;
