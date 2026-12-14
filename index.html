@@ -70,7 +70,7 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <main>
 <div class="intro"><div><h1>Painel de divulgação</h1><div class="muted">Organize suas propagandas e campanhas em um só lugar.</div></div><span class="pill off" id="statusConexao">WhatsApp ainda não conectado</span></div>
 
-<div class="notice"><b>Protótipo inicial:</b> esta versão organiza anúncios e configurações neste navegador. A conexão real com o WhatsApp e a limpeza de histórico serão executadas pelo servidor na Oracle Cloud quando ele estiver configurado. As configurações abaixo ficam salvas no seu navegador e serão lidas pelo servidor.</div>
+<div class="notice"><b>Protótipo inicial:</b> esta versão organiza anúncios e configurações neste navegador. A conexão real com o WhatsApp e a limpeza de grupos serão executadas pelo servidor na Oracle Cloud quando ele estiver configurado. As configurações abaixo ficam salvas no seu navegador e serão lidas pelo servidor.</div>
 
 <section class="stats">
 <div class="stat"><small>Propagandas cadastradas</small><strong id="adCount">0</strong></div>
@@ -93,8 +93,7 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <section class="card"><h2>2. Minhas propagandas</h2><div id="adsList" class="list"><div class="empty">Nenhuma propaganda cadastrada ainda.</div></div></section>
 
 <section class="card">
-<h2>5. Limpeza automática do histórico</h2>
-<p class="muted" style="font-size:13px; margin-bottom:12px;">Esta função limpa <strong>apenas o histórico de exibição no seu próprio dispositivo</strong>, exatamente como você faz manualmente em "três pontinhos → Mais → Limpar conversa". Outros membros do grupo não são afetados e não é necessário ser administrador.</p>
+<h2>5. Limpeza automática de grupos</h2>
 <div class="field"><label for="cleanInterval">Apagar a cada (horas)</label><input class="control" id="cleanInterval" type="number" min="1" value="1"></div>
 <div class="field"><label for="cleanStart">Horário de início</label><input class="control" id="cleanStart" type="time" value="22:00"></div>
 <div class="field"><label>Grupos para limpar</label><div id="cleanGroupChecks" class="muted" style="font-size:13px">Cadastre grupos primeiro.</div></div>
@@ -168,7 +167,6 @@ function renderCleanupStatus(){
  $('cleanupStatus').textContent=`Limpeza ativada: a cada ${cleanup.intervalHours}h, início ${cleanup.startTime}, grupos: ${nomes||'(nenhum)'}`;
 }
 
-// Persistência simples no navegador
 function saveState(){
  localStorage.setItem('divulgazap_state',JSON.stringify({ads,groups,campaigns,cleanup}));
 }
@@ -199,7 +197,7 @@ $('saveCleanup').onclick=()=>{
  cleanup={enabled:true,intervalHours:interval,startTime:start,groups:selected};
  saveState();
  renderCleanupStatus();
- alert('Configuração de limpeza salva. O servidor na Oracle Cloud vai executar a limpeza do histórico de exibição no seu dispositivo, exatamente como "Limpar conversa" manual. Outros membros não são afetados.');
+ alert('Configuração de limpeza salva. O servidor na Oracle Cloud vai executar a limpeza nos horários configurados.');
 };
 
 loadState();
