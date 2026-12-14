@@ -31,8 +31,12 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 .field textarea{min-height:130px!important;height:130px;resize:vertical;white-space:pre-wrap}
 .field input[type="file"]{padding:10px!important}
 .field input:focus,.field textarea:focus,.field select:focus{outline:3px solid #16865d26;border-color:var(--green)!important}
-.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
-.row .field{margin-bottom:0}
+
+/* CORREÇÃO DO ALINHAMENTO DOS CAMPOS LADO A LADO */
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;align-items:stretch}
+.row .field{margin-bottom:0;display:flex;flex-direction:column}
+.row .field label{flex:1;display:flex;align-items:flex-end}
+
 .btn{border:0;border-radius:10px;padding:11px 15px;font-size:14px;font-weight:750;cursor:pointer;background:var(--green);color:#fff;min-height:43px}
 .btn.secondary{background:var(--green2);color:var(--dark)}.btn.ghost{background:#f0f4f2;color:#34443e}.btn.danger{background:#fff0f0;color:var(--red)}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -129,7 +133,7 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <div class="field"><label for="campaignAd">Propaganda</label><select class="control" id="campaignAd"><option value="">Cadastre uma propaganda primeiro</option></select></div>
 <div class="field"><label>Grupos selecionados</label><div id="groupChecks" class="muted" style="font-size:13px">Cadastre grupos para selecioná-los.</div></div>
 <div class="row">
-<div class="field"><label for="gap">Intervalo entre grupos (minutos)</label><input class="control" id="gap" type="number" min="1" value="1"></div>
+<div class="field"><label for="gap">Intervalo entre grupos</label><input class="control" id="gap" type="number" min="1" value="1" placeholder="minutos" title="Minutos"></div>
 <div class="field"><label for="repeat">Repetir a cada (horas)</label><input class="control" id="repeat" type="number" min="1" value="1"></div>
 </div>
 <div class="field"><label for="startTime">Horário inicial</label><input class="control" id="startTime" type="time" value="09:00"></div>
