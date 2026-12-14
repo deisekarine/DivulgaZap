@@ -43,7 +43,7 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 .check{display:flex;gap:9px;align-items:center;margin:9px 0;font-size:14px}.check input{width:18px;height:18px;accent-color:var(--green)}
 .preview{display:none;max-width:100%;max-height:190px;border-radius:10px;margin-top:9px}
 .qrbox{border:1px dashed #cbd7d1;background:#f8faf9;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
-.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
+.qr{font-size:44px;margin-bottom:6px}.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:12px}
 @media(max-width:760px){
  header{padding:14px 16px}
  main{margin:16px auto;padding:0 12px 30px}
@@ -70,6 +70,14 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <main>
 <div class="intro"><div><h1>Painel de divulgação</h1><div class="muted">Organize suas propagandas e campanhas em um só lugar.</div></div><span class="pill off" id="statusConexao">WhatsApp ainda não conectado</span></div>
 
+<div class="notice"><b>Protótipo inicial:</b> esta versão organiza anúncios e configurações neste navegador. A conexão real com o WhatsApp e a limpeza de histórico serão executadas pelo servidor na Oracle Cloud quando ele estiver configurado. As configurações abaixo ficam salvas no seu navegador e serão lidas pelo servidor.</div>
+
+<section class="stats">
+<div class="stat"><small>Propagandas cadastradas</small><strong id="adCount">0</strong></div>
+<div class="stat"><small>Grupos cadastrados</small><strong id="groupCount">0</strong></div>
+<div class="stat"><small>Campanhas criadas</small><strong id="campaignCount">0</strong></div>
+</section>
+
 <div class="layout">
 <div>
 <section class="card">
@@ -84,38 +92,35 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 </section>
 <section class="card"><h2>2. Minhas propagandas</h2><div id="adsList" class="list"><div class="empty">Nenhuma propaganda cadastrada ainda.</div></div></section>
 
-<!-- NOVO CARD: LIMPEZA AUTOMÁTICA -->
 <section class="card">
-<h2>5. Limpeza Automática de Mensagens</h2>
-<p class="muted" style="font-size:13px; margin-bottom:12px;">O robô apagará as propagandas <strong>que ele mesmo enviou</strong> nos grupos selecionados.</p>
+<h2>5. Limpeza automática do histórico</h2>
+<p class="muted" style="font-size:13px; margin-bottom:12px;">Esta função limpa <strong>apenas o histórico de exibição no seu próprio dispositivo</strong>, exatamente como você faz manualmente em "três pontinhos → Mais → Limpar conversa". Outros membros do grupo não são afetados e não é necessário ser administrador.</p>
 <div class="field"><label for="cleanInterval">Apagar a cada (horas)</label><input class="control" id="cleanInterval" type="number" min="1" value="1"></div>
-<div class="field"><label for="cleanTime">Horário de início da limpeza</label><input class="control" id="cleanTime" type="time" value="22:00"></div>
-<div class="actions"><button class="btn danger" id="saveCleanup" type="button">Ativar Limpeza Automática</button></div>
+<div class="field"><label for="cleanStart">Horário de início</label><input class="control" id="cleanStart" type="time" value="22:00"></div>
+<div class="field"><label>Grupos para limpar</label><div id="cleanGroupChecks" class="muted" style="font-size:13px">Cadastre grupos primeiro.</div></div>
+<div class="actions"><button class="btn danger" id="saveCleanup" type="button">Ativar limpeza automática</button></div>
+<p class="muted" id="cleanupStatus" style="font-size:12px; margin-top:8px;">Limpeza ainda não ativada.</p>
 </section>
 
 </div>
 <div>
-<!-- NOVO CARD: CONEXÃO WHATSAPP -->
 <section class="card">
 <h2>Conexão WhatsApp Business</h2>
 <div class="qrbox" id="qrContainer">
-<div style="font-size:44px;margin-bottom:6px">▦</div>
-<b id="qrTitle">Conectar WhatsApp</b>
-<div style="font-size:12px;margin-top:5px" id="qrSubtitle">Clique no botão abaixo para gerar o QR Code (necessário servidor rodando).</div>
-<!-- A imagem do QR code aparecerá aqui quando o servidor enviar -->
+<div class="qr">▦</div>
+<b id="qrTitle">Conexão ainda não ativada</b>
+<div style="font-size:12px;margin-top:5px" id="qrSubtitle">O QR Code real será exibido aqui quando o servidor na Oracle Cloud estiver rodando e conectado.</div>
 <div id="qrImageArea" style="margin-top:10px; display:none;">
-    <img id="qrImage" src="" alt="QR Code" style="max-width:200px; display:block; margin:0 auto;">
+<img id="qrImage" src="" alt="QR Code" style="max-width:200px; display:block; margin:0 auto;">
 </div>
-</div>
-<div class="actions" style="margin-top:12px;">
-<button class="btn secondary" id="btnConnect" style="width:100%;">Gerar QR Code</button>
 </div>
 </section>
 
 <section class="card">
 <h2>3. Grupos para divulgação</h2>
-<div class="field"><label for="groupName">Nome ou Link do grupo</label><input class="control" id="groupName" type="text" placeholder="Ex.: Grupo de ofertas"></div>
+<div class="field"><label for="groupName">Nome do grupo</label><input class="control" id="groupName" type="text" placeholder="Ex.: Grupo de ofertas"></div>
 <div class="actions"><button class="btn secondary" id="addGroup" type="button">Adicionar grupo</button></div>
+<p class="muted" style="font-size:12px">Por enquanto, os grupos são cadastrados manualmente. A leitura automática dependerá da integração escolhida.</p>
 <div id="groupsList" class="list"><div class="empty">Nenhum grupo cadastrado.</div></div>
 </section>
 
@@ -131,43 +136,73 @@ h1{font-size:clamp(23px,3vw,28px);line-height:1.2;margin:0 0 5px}
 <div class="actions"><button class="btn" id="createCampaign" type="button">Salvar programação</button></div>
 </section>
 
-<section class="card"><h2>Campanhas Ativas</h2><div id="campaignsList" class="list"><div class="empty">Nenhuma campanha programada.</div></div></section>
+<section class="card"><h2>5. Campanhas</h2><div id="campaignsList" class="list"><div class="empty">Nenhuma campanha programada.</div></div></section>
 </div>
 </div>
-<div class="foot">DivulgaZap · Interface de Controle. O robô roda no servidor local (Termux).</div>
+<div class="foot">DivulgaZap · Protótipo de interface. Os dados desta demonstração ficam somente neste navegador.</div>
 </main>
 <script>
-const $=id=>document.getElementById(id);let ads=[],groups=[],campaigns=[];
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);
+let ads=[],groups=[],campaigns=[];
+let cleanup={enabled:false,intervalHours:1,startTime:'22:00',groups:[]};
 
-// Lógica visual básica (não persiste ao recarregar ainda)
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function counts(){$('adCount').textContent=ads.length;$('groupCount').textContent=groups.length;$('campaignCount').textContent=campaigns.length}
+
 function renderAds(){
- $('adsList').innerHTML=ads.length?ads.map((a,i)=>`<div class="item"><div><strong>${esc(a.name)}</strong><small>${esc(a.text.slice(0,90))}...</small></div><button class="btn danger" onclick="removeAd(${i})">Excluir</button></div>`).join(''):'<div class="empty">Nenhuma propaganda cadastrada.</div>';
+ $('adsList').innerHTML=ads.length?ads.map((a,i)=>`<div class="item"><div><strong>${esc(a.name)}</strong><small>${esc(a.text.slice(0,90))}${a.text.length>90?'…':''}${a.link?' · link incluído':''}${a.mediaName?' · '+esc(a.mediaName):''}</small></div><button class="btn danger" onclick="removeAd(${i})">Excluir</button></div>`).join(''):'<div class="empty">Nenhuma propaganda cadastrada ainda.</div>';
  $('campaignAd').innerHTML=ads.length?ads.map((a,i)=>`<option value="${i}">${esc(a.name)}</option>`).join(''):'<option value="">Cadastre uma propaganda primeiro</option>';counts()
 }
 function renderGroups(){
- $('groupsList').innerHTML=groups.length?groups.map((g,i)=>`<div class="item"><div><strong>${esc(g)}</strong></div><button class="btn danger" onclick="removeGroup(${i})">Excluir</button></div>`).join(''):'<div class="empty">Nenhum grupo cadastrado.</div>';
- $('groupChecks').innerHTML=groups.length?groups.map((g,i)=>`<label class="check"><input type="checkbox" value="${i}" class="groupCheck"> ${esc(g)}</label>`).join(''):'Cadastre grupos para selecioná-los.';counts()
+ $('groupsList').innerHTML=groups.length?groups.map((g,i)=>`<div class="item"><div><strong>${esc(g)}</strong><small>Grupo adicionado manualmente</small></div><button class="btn danger" onclick="removeGroup(${i})">Excluir</button></div>`).join(''):'<div class="empty">Nenhum grupo cadastrado.</div>';
+ $('groupChecks').innerHTML=groups.length?groups.map((g,i)=>`<label class="check"><input type="checkbox" value="${i}" class="groupCheck"> ${esc(g)}</label>`).join(''):'Cadastre grupos para selecioná-los.';
+ $('cleanGroupChecks').innerHTML=groups.length?groups.map((g,i)=>`<label class="check"><input type="checkbox" value="${i}" class="cleanGroupCheck" ${cleanup.groups.includes(i)?'checked':''}> ${esc(g)}</label>`).join(''):'Cadastre grupos primeiro.';
+ counts()
 }
 function renderCampaigns(){
- $('campaignsList').innerHTML=campaigns.length?campaigns.map(c=>`<div class="item"><div><strong>${esc(c.ad)}</strong><small>${c.groups.length} grupos · repete a cada ${c.repeat}h</small></div><span class="pill off">Rascunho</span></div>`).join(''):'<div class="empty">Nenhuma campanha programada.</div>';counts()
+ $('campaignsList').innerHTML=campaigns.length?campaigns.map(c=>`<div class="item"><div><strong>${esc(c.ad)}</strong><small>${c.groups.length} grupo(s) · intervalo ${c.gap} min · repetição ${c.repeat} h · início ${c.time}</small></div><span class="pill off">Rascunho</span></div>`).join(''):'<div class="empty">Nenhuma campanha programada.</div>';counts()
 }
-$('adForm').addEventListener('submit',e=>{e.preventDefault();ads.push({name:$('adName').value.trim(),text:$('adText').value.trim(),link:$('adLink').value.trim()});e.target.reset();renderAds();alert('Propaganda salva na interface. (Aguardando integração com servidor).')});
-window.removeAd=i=>{ads.splice(i,1);renderAds()};
-$('addGroup').onclick=()=>{const n=$('groupName').value.trim();if(!n)return;groups.push(n);$('groupName').value='';renderGroups()};
-window.removeGroup=i=>{groups.splice(i,1);renderGroups()};
-$('createCampaign').onclick=()=>{const ai=$('campaignAd').value;if(ai==='')return alert('Selecione uma propaganda.');campaigns.push({ad:ads[+ai].name,groups:['...'],repeat:$('repeat').value});renderCampaigns()};
+function renderCleanupStatus(){
+ if(!cleanup.enabled){$('cleanupStatus').textContent='Limpeza ainda não ativada.'; return;}
+ const nomes=cleanup.groups.map(i=>groups[i]).filter(Boolean).join(', ');
+ $('cleanupStatus').textContent=`Limpeza ativada: a cada ${cleanup.intervalHours}h, início ${cleanup.startTime}, grupos: ${nomes||'(nenhum)'}`;
+}
 
-// Novas funções visuais
-$('btnConnect').onclick = () => {
-    alert('Para gerar o QR Code real, o servidor Node.js (Termux) precisa estar rodando. Este botão enviará um comando para ele.');
-    // Aqui futuramente faremos o fetch para o servidor local
+// Persistência simples no navegador
+function saveState(){
+ localStorage.setItem('divulgazap_state',JSON.stringify({ads,groups,campaigns,cleanup}));
+}
+function loadState(){
+ try{
+  const raw=localStorage.getItem('divulgazap_state');
+  if(!raw)return;
+  const s=JSON.parse(raw);
+  ads=s.ads||[];groups=s.groups||[];campaigns=s.campaigns||[];
+  cleanup=s.cleanup||cleanup;
+ }catch(e){}
+}
+
+$('adMedia').addEventListener('change',e=>{const f=e.target.files[0],im=$('imagePreview'),vid=$('videoPreview');im.style.display='none';vid.style.display='none';im.removeAttribute('src');vid.removeAttribute('src');if(!f)return;const u=URL.createObjectURL(f);if(f.type.startsWith('image/')){im.src=u;im.style.display='block'}else if(f.type.startsWith('video/')){vid.src=u;vid.style.display='block'}});
+$('adForm').addEventListener('submit',e=>{e.preventDefault();const f=$('adMedia').files[0];ads.push({name:$('adName').value.trim(),text:$('adText').value.trim(),link:$('adLink').value.trim(),mediaName:f?f.name:'',mediaType:f?f.type:''});e.target.reset();$('imagePreview').style.display='none';$('videoPreview').style.display='none';renderAds();saveState();alert('Propaganda adicionada. A mídia ainda não foi enviada para a nuvem.')});
+window.removeAd=i=>{ads.splice(i,1);renderAds();saveState()};
+$('addGroup').onclick=()=>{const n=$('groupName').value.trim();if(!n)return alert('Digite o nome do grupo.');if(groups.includes(n))return alert('Esse grupo já foi cadastrado.');groups.push(n);$('groupName').value='';renderGroups();saveState()};
+window.removeGroup=i=>{groups.splice(i,1);renderGroups();saveState()};
+$('createCampaign').onclick=()=>{const ai=$('campaignAd').value,selected=[...document.querySelectorAll('.groupCheck:checked')].map(x=>groups[+x.value]);const gap=+$('gap').value,repeat=+$('repeat').value;if(ai===''||!ads[+ai])return alert('Cadastre ou selecione uma propaganda.');if(!selected.length)return alert('Selecione pelo menos um grupo.');if(gap<1||repeat<1)return alert('Use valores de pelo menos 1.');campaigns.push({ad:ads[+ai].name,groups:selected,gap,repeat,time:$('startTime').value});renderCampaigns();saveState();alert('Programação salva como rascunho. O envio automático será ativado após configurar o servidor e a conexão.')};
+
+$('saveCleanup').onclick=()=>{
+ const interval=+$('cleanInterval').value;
+ const start=$('cleanStart').value;
+ const selected=[...document.querySelectorAll('.cleanGroupCheck:checked')].map(x=>+x.value);
+ if(interval<1)return alert('Intervalo deve ser de pelo menos 1 hora.');
+ if(!start)return alert('Escolha o horário de início.');
+ if(!selected.length)return alert('Selecione pelo menos um grupo para limpar.');
+ cleanup={enabled:true,intervalHours:interval,startTime:start,groups:selected};
+ saveState();
+ renderCleanupStatus();
+ alert('Configuração de limpeza salva. O servidor na Oracle Cloud vai executar a limpeza do histórico de exibição no seu dispositivo, exatamente como "Limpar conversa" manual. Outros membros não são afetados.');
 };
 
-$('saveCleanup').onclick = () => {
-    alert(`Limpeza agendada para a cada ${$('cleanInterval').value} hora(s), começando às ${$('cleanTime').value}. (O servidor executará esta ação).`);
-    // Aqui futuramente faremos o fetch para o servidor local
-};
+loadState();
+renderAds();renderGroups();renderCampaigns();renderCleanupStatus();
 </script>
 </body></html>
